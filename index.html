@@ -99,4 +99,354 @@
     .btn-whatsapp { display: inline-block; background: #25D366; color: #0f172a; font-weight: 700; padding: 12px 24px; border-radius: 8px; text-decoration: none; }
     .btn-whatsapp:hover { background: #1ea952; color: #fff; }
     .btn-email { display: inline-block; background: #2563eb; color: #ffffff; font-weight: 700; padding: 12px 24px; border-radius: 8px; text-decoration: none; }
-    .btn-email:hover { background:
+    .btn-email:hover { background: #1d4ed8; }
+    footer { text-align: center; padding: 24px; color: #64748b; font-size: 0.9rem; margin-top: 20px; }
+
+    /* Lightbox Popup CSS */
+    .lightbox { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.94); justify-content: center; align-items: center; padding: 20px; flex-direction: column; gap: 12px; }
+    .lightbox.active { display: flex; }
+    .lightbox-stage { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; max-width: 1050px; }
+    .lightbox img { max-width: 86vw; max-height: 78vh; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); background: #fff; }
+    .lightbox-caption { color: #f8fafc; font-size: 0.98rem; font-weight: 600; text-align: center; max-width: 800px; }
+    .lightbox-close { position: fixed; top: 18px; right: 28px; color: #fff; font-size: 40px; font-weight: bold; cursor: pointer; line-height: 1; background: none; border: none; }
+    .lightbox-nav { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); width: 44px; height: 44px; border-radius: 50%; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .lightbox-nav:hover { background: rgba(255,255,255,0.28); }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.8rem; }
+      .lightbox-nav { width: 38px; height: 38px; font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">Mostofa Ahamed</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="nav-cta">Hire Me</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header>
+    <h1>Mostofa Ahamed</h1>
+    <p>Facebook Ads, Instagram Ads & Google Ads Specialist — Focused on Leads, Sales & Measurable ROI</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn">Hire Me</a>
+      <a href="#portfolio" class="btn-secondary">View Portfolio</a>
+    </div>
+    <div class="trust-strip">
+      <span class="trust-pill">Meta Pixel & CAPI</span>
+      <span class="trust-pill">GA4 & GTM</span>
+      <span class="trust-pill">Google Search Ads</span>
+      <span class="trust-pill">Shopify & WordPress</span>
+    </div>
+  </header>
+
+  <!-- About Me -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about-box">
+      <p>I am <strong>Mostofa Ahamed</strong>, a dedicated Paid Advertising & Conversion Tracking Specialist. I help e-commerce brands and local service businesses grow consistently through data-driven <strong>Facebook Ads, Instagram Ads, and Google Ads</strong> campaigns—backed by accurate <strong>Meta Pixel, Conversions API (CAPI), GA4, and Google Tag Manager</strong> tracking.</p>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>What’s Included in My Ads Services</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Facebook Ads</h3>
+        <ul>
+          <li>Campaign strategy & objective setup (Sales, Leads, Traffic)</li>
+          <li>Audience research, Custom & Lookalike Audiences</li>
+          <li>Funnel structure (TOF, MOF, BOF & Retargeting)</li>
+          <li>Ad copy, hook & creative variations</li>
+          <li>Budget pacing, bid control & A/B testing</li>
+          <li>Ongoing optimization & performance reporting</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Instagram Ads</h3>
+        <ul>
+          <li>Reels, Stories & Feed ad placements</li>
+          <li>Visual-first messaging & CTA alignment</li>
+          <li>Profile visit, DM/lead & catalog retargeting</li>
+          <li>Audience overlap checks & frequency control</li>
+          <li>Creative fatigue monitoring & refresh</li>
+          <li>Cross-channel reporting with Meta Ads</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Google Ads</h3>
+        <ul>
+          <li>Search, Display & Performance campaign setup</li>
+          <li>Keyword research, match types & Negative Keywords</li>
+          <li>Responsive Search Ads (RSA) & ad assets/extensions</li>
+          <li>Landing page relevance & Quality Score improvement</li>
+          <li>Smart bidding & cost-per-acquisition control</li>
+          <li>Search term audits & monthly scaling plan</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="portfolio-section">
+    <h2 style="color: #1e3a8a; margin-bottom: 16px;">My Ads & Tracking Portfolio</h2>
+
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active" onclick="filterPortfolio('all', this)">All (8)</button>
+      <button type="button" class="filter-btn" onclick="filterPortfolio('meta', this)">Meta & CAPI (4)</button>
+      <button type="button" class="filter-btn" onclick="filterPortfolio('google', this)">Google Ads (4)</button>
+    </div>
+
+    <div id="group-meta">
+      <h3 class="portfolio-group-title">Shopify Event Manager & Meta CAPI</h3>
+      <div class="portfolio-grid">
+        <div class="portfolio-card" data-category="meta">
+          <img src="events-live.png" alt="Shopify Event Manager Events Live" data-caption="Events Live (Server-Side CAPI) — Real-time event verification" onclick="openLightboxBySrc(this.src)">
+          <span class="badge">Meta / CAPI</span>
+          <p>Events Live (Server-Side CAPI)</p>
+        </div>
+
+        <div class="portfolio-card" data-category="meta">
+          <img src="events-live 1.png" alt="Shopify Event Manager Tracking 1" data-caption="Pixel & Event Setup — Browser + Server tracking health" onclick="openLightboxBySrc(this.src)">
+          <span class="badge">Meta / CAPI</span>
+          <p>Pixel & Event Setup</p>
+        </div>
+
+        <div class="portfolio-card" data-category="meta">
+          <img src="events-live 3.png" alt="Shopify Event Manager Tracking 3" data-caption="Event Match Quality — Parameter matching & deduplication check" onclick="openLightboxBySrc(this.src)">
+          <span class="badge">Meta / CAPI</span>
+          <p>Event Match Quality</p>
+        </div>
+
+        <div class="portfolio-card" data-category="meta">
+          <img src="events-live6.png" alt="Shopify Catalog in Sync" data-caption="Catalog in Sync & Pixel Connected — Dynamic product feed ready" onclick="openLightboxBySrc(this.src)">
+          <span class="badge">Meta / CAPI</span>
+          <p>Catalog in Sync & Pixel Connected</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="group-google">
+      <h3 class="portfolio-group-title">Google Search Ads</h3>
+      <div class="portfolio-grid">
+        <div class="portfolio-card" data-category="google">
+          <img src="Google Ads Portfolio.jpeg" alt="Google Search Ads Portfolio" data-caption="Search Ad Preview & Extensions — Sitelinks & ad copy alignment" onclick="openLightboxBySrc(this.src)">
+          <span class="badge">Google Ads</span>
+          <p>Search Ad Preview & Extensions</p>
+        </div>
+
+        <div class="portfolio-card" data-category="google">
+          <img src="Google Ads Portfolio 1.jpeg" alt="Google Search Ads Portfolio 1" data-caption="Campaign Optimisation & Estimates — Weekly forecast & bid planning" onclick="openLightboxBySrc(this.src)">
+          <span class="badge">Google Ads</span>
+          <p>Campaign Optimisation & Estimates</p>
+        </div>
+
+        <div class="portfolio-card" data-category="google">
+          <img src="Google ads portfolio 2.jpeg" alt="Google Search Ads Portfolio 2" data-caption="Keyword Targeting & Setup — Intent-focused keyword structuring" onclick="openLightboxBySrc(this.src)">
+          <span class="badge">Google Ads</span>
+          <p>Keyword Targeting & Setup</p>
+        </div>
+
+        <div class="portfolio-card" data-category="google">
+          <img src="Google Ads Portfolio 3.jpeg" alt="Google Search Ads Portfolio 3" data-caption="Ad Performance & Insights — Location & audience targeting setup" onclick="openLightboxBySrc(this.src)">
+          <span class="badge">Google Ads</span>
+          <p>Ad Performance & Insights</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Packages -->
+  <section id="pricing">
+    <h2>Service Packages</h2>
+    <div class="grid">
+      <div class="price-card">
+        <div>
+          <h3>Tracking & Pixel Setup</h3>
+          <div class="price-tag">$25 <span>/ one-time</span></div>
+          <ul>
+            <li>Meta Pixel & Conversions API (CAPI)</li>
+            <li>GTM & GA4 E-commerce Events</li>
+            <li>Domain Verification & Event Match</li>
+            <li>Shopify / WordPress Integration</li>
+            <li>Full Testing & Verification</li>
+          </ul>
+        </div>
+        <a href="#contact" class="btn-price" onclick="selectPackage('Tracking & Pixel Setup ($25)')">Get Started</a>
+      </div>
+
+      <div class="price-card featured">
+        <div>
+          <h3>Campaign Setup & Launch</h3>
+          <div class="price-tag">$50 <span>/ one-time</span></div>
+          <ul>
+            <li>Facebook, Instagram or Google Ads</li>
+            <li>Audience & Keyword Research</li>
+            <li>High-Converting Ad Copy & Extensions</li>
+            <li>Negative Keywords & Bid Strategy</li>
+            <li>7 Days Post-Launch Monitoring</li>
+          </ul>
+        </div>
+        <a href="#contact" class="btn-price" onclick="selectPackage('Campaign Setup & Launch ($50)')">Get Started</a>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <h3>Monthly Management</h3>
+          <div class="price-tag">$75 <span>/ month</span></div>
+          <ul>
+            <li>Full Meta + Google Ads Management</li>
+            <li>A/B Testing & Creative Refresh</li>
+            <li>Weekly Optimization & Scaling</li>
+            <li>Search Term & Audience Audits</li>
+            <li>Detailed Performance Reporting</li>
+          </ul>
+        </div>
+        <a href="#contact" class="btn-price" onclick="selectPackage('Monthly Management ($75/mo)')">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-container">
+      <details>
+        <summary>Is the ad spend included in your service fee?</summary>
+        <p>No, the ad spend is paid directly by you to Meta (Facebook/Instagram) or Google from your own ad account. My fee covers strategy, setup, tracking, and management.</p>
+      </details>
+      <details>
+        <summary>What do you need from me to get started?</summary>
+        <p>I will need partner/admin access to your Business Manager, Ad Account, Google Ads account, and website/store (Shopify or WordPress) for tracking setup.</p>
+      </details>
+      <details>
+        <summary>Do you work with both e-commerce and local businesses?</summary>
+        <p>Yes! I set up sales campaigns with CAPI tracking for e-commerce stores as well as lead generation campaigns for local service businesses.</p>
+      </details>
+      <details>
+        <summary>How soon can we see results?</summary>
+        <p>Initial data and clicks start coming in within the first 24–48 hours of launch. Consistent leads, sales, and optimal ROI typically stabilize after 1–2 weeks of testing and optimization.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="contact-box">
+      <h3>Ready to Scale Your Business?</h3>
+      <p>Let’s discuss your Facebook, Instagram, or Google Ads strategy and tracking setup.</p>
+      <div id="selected-package-note" class="selected-package-note"></div>
+      <div class="contact-actions">
+        <a id="whatsapp-link" href="https://wa.me/8801611280557" target="_blank" rel="noopener" class="btn-whatsapp">Chat on WhatsApp</a>
+        <a id="email-link" href="mailto:mar750bd@gmail.com" class="btn-email">Send an Email</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Mostofa Ahamed. All rights reserved.</p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <button type="button" class="lightbox-close" aria-label="Close lightbox" onclick="closeLightbox()">&times;</button>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav" aria-label="Previous image" onclick="stepLightbox(-1, event)">&#8249;</button>
+      <img id="lightbox-img" src="" alt="Zoomed Preview">
+      <button type="button" class="lightbox-nav" aria-label="Next image" onclick="stepLightbox(1, event)">&#8250;</button>
+    </div>
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script>
+    let visibleItems = [];
+    let currentIndex = 0;
+
+    function refreshLightboxItems() {
+      visibleItems = Array.from(document.querySelectorAll('.portfolio-card:not(.hidden-item) img')).map((img) => ({
+        src: img.getAttribute('src'),
+        caption: img.getAttribute('data-caption') || img.getAttribute('alt') || ''
+      }));
+    }
+
+    function openLightboxBySrc(src) {
+      refreshLightboxItems();
+      const idx = visibleItems.findIndex((item) => item.src === src);
+      currentIndex = idx >= 0 ? idx : 0;
+      renderLightbox();
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function renderLightbox() {
+      if (!visibleItems.length) return;
+      const item = visibleItems[currentIndex];
+      document.getElementById('lightbox-img').src = item.src;
+      document.getElementById('lightbox-caption').textContent = item.caption;
+    }
+
+    function stepLightbox(delta, event) {
+      if (event) event.stopPropagation();
+      if (!visibleItems.length) return;
+      currentIndex = (currentIndex + delta + visibleItems.length) % visibleItems.length;
+      renderLightbox();
+    }
+
+    function closeLightbox(event) {
+      if (!event || event.target.id === 'lightbox' || event.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('lightbox');
+      if (!lb.classList.contains('active')) return;
+      if (e.key === 'Escape') lb.classList.remove('active');
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+    });
+
+    function filterPortfolio(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.portfolio-card').forEach((card) => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.classList.toggle('hidden-item', !match);
+      });
+
+      document.getElementById('group-meta').classList.toggle('hidden-item', category === 'google');
+      document.getElementById('group-google').classList.toggle('hidden-item', category === 'meta');
+      refreshLightboxItems();
+    }
+
+    function selectPackage(pkgName) {
+      const note = document.getElementById('selected-package-note');
+      note.textContent = 'Selected Package: ' + pkgName;
+      note.style.display = 'block';
+
+      const waMsg = encodeURIComponent('Hi Mostofa, I am interested in the ' + pkgName + ' package.');
+      const mailSubject = encodeURIComponent('Inquiry: ' + pkgName);
+      const mailBody = encodeURIComponent('Hi Mostofa,\n\nI would like to discuss the ' + pkgName + ' package.');
+
+      document.getElementById('whatsapp-link').href = 'https://wa.me/8801611280557?text=' + waMsg;
+      document.getElementById('email-link').href = 'mailto:mar750bd@gmail.com?subject=' + mailSubject + '&body=' + mailBody;
+    }
+
+    refreshLightboxItems();
+  </script>
+</body>
+</html>
