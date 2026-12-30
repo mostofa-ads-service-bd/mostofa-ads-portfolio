@@ -133,4 +133,51 @@
       </div>
 
       <div class="portfolio-card">
-        <img src="Google ads portfolio 2.jpeg
+        <img src="Google ads portfolio 2.jpeg" alt="Google Search Ads Portfolio 2" onclick="openLightbox(this.src)">
+        <p>Keyword Targeting & Setup</p>
+      </div>
+
+      <div class="portfolio-card">
+        <img src="Google Ads Portfolio 3.jpeg" alt="Google Search Ads Portfolio 3" onclick="openLightbox(this.src)">
+        <p>Ad Performance & Insights</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="contact-box">
+      <h3>Ready to Scale Your Business?</h3>
+      <p>Let’s discuss your Facebook, Instagram, or Google Ads strategy and tracking setup.</p>
+      <div class="contact-actions">
+        <a href="https://wa.me/8801611280557" target="_blank" class="btn-whatsapp">Chat on WhatsApp</a>
+        <a href="mailto:mar750bd@gmail.com" class="btn-email">Send an Email</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Mostofa Ahamed. All rights reserved.</p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img" src="" alt="Zoomed Preview">
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox(event) {
+      if (!event || event.target.id === 'lightbox' || event.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    }
+  </script>
+
+</body>
+</html>
