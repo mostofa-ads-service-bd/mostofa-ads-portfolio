@@ -105,9 +105,11 @@
     /* Lightbox Popup CSS */
     .lightbox { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.94); justify-content: center; align-items: center; padding: 20px; flex-direction: column; gap: 12px; }
     .lightbox.active { display: flex; }
-    .lightbox-stage { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; max-width: 1050px; }
-    .lightbox img { max-width: 86vw; max-height: 78vh; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); background: #fff; }
-    .lightbox-caption { color: #f8fafc; font-size: 0.98rem; font-weight: 600; text-align: center; max-width: 800px; }
+    .lightbox-stage { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; max-width: 1120px; }
+    .lightbox img { max-width: 86vw; max-height: 84vh; width: auto; height: auto; object-fit: contain; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); background: #fff; }
+    .lightbox-meta { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 820px; }
+    .lightbox-counter { color: #93c5fd; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.5px; }
+    .lightbox-caption { color: #f8fafc; font-size: 0.98rem; font-weight: 600; text-align: center; }
     .lightbox-close { position: fixed; top: 18px; right: 28px; color: #fff; font-size: 40px; font-weight: bold; cursor: pointer; line-height: 1; background: none; border: none; }
     .lightbox-nav { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); width: 44px; height: 44px; border-radius: 50%; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .lightbox-nav:hover { background: rgba(255,255,255,0.28); }
@@ -369,7 +371,10 @@
       <img id="lightbox-img" src="" alt="Zoomed Preview">
       <button type="button" class="lightbox-nav" aria-label="Next image" onclick="stepLightbox(1, event)">&#8250;</button>
     </div>
-    <div id="lightbox-caption" class="lightbox-caption"></div>
+    <div class="lightbox-meta">
+      <div id="lightbox-counter" class="lightbox-counter"></div>
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
   </div>
 
   <script>
@@ -395,6 +400,7 @@
       if (!visibleItems.length) return;
       const item = visibleItems[currentIndex];
       document.getElementById('lightbox-img').src = item.src;
+      document.getElementById('lightbox-counter').textContent = (currentIndex + 1) + ' / ' + visibleItems.length;
       document.getElementById('lightbox-caption').textContent = item.caption;
     }
 
